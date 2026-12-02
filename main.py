@@ -1,29 +1,33 @@
-#!/usr/bin/env python3
-"""One Pound, One Perfect Banana Cake -- make.fun program/v1 entry.
+"""One Pound, One Perfect Banana Cake.
 
-Writes one complete classic banana cake recipe to
-<MAKEFUN_OUTPUT_DIR>/entry.txt (default /output).
-Deterministic, no network, no third-party dependencies.
+Writes a classic banana cake recipe to /output/entry.txt
+(or $MAKEFUN_OUTPUT_DIR/entry.txt when that is set).
 """
 
 import os
-from pathlib import Path
 
-RECIPE = """Banana Cake
+RECIPE = """One Pound, One Perfect Banana Cake
 
-Heat oven 350F (175C); grease and line a 9x5 loaf pan. Beat 1 lb (454 g) butter and 1 lb (454 g) sugar pale and fluffy, 3 minutes. Beat in 1 lb (454 g) eggs, about 8, one by one. Mash 1 lb (454 g) very ripe bananas, skins black, with 1 tsp vanilla. Fold in 1 lb (454 g) flour, 1 tsp baking soda, 1/2 tsp salt, just combined. Bake 55-65 min until deep golden; a skewer comes out clean. Cool 15 min in pan, then on a rack. Tender, moist crumb; caramelised-banana crust; every bite deep ripe banana.
+Heat oven to 350F (175C). Grease and line a 9x5-inch loaf pan.
 
-Variations: 1) Chocolate: fold in 100 g dark-chocolate chunks. 2) Crumble top: rub 50 g flour, 50 g brown sugar, 50 g cold butter, 1 tsp cinnamon; scatter on top.
+Beat 1 lb (454 g) butter with 1 lb (454 g) sugar until pale and fluffy. Beat in 1 lb (454 g) eggs, about 8, then 1 tsp vanilla. Mash 1 lb (454 g) very ripe bananas; stir in.
 
-Tips: 1) Moist crumb: black-skinned bananas only; their sugar keeps the crumb damp, underripe fruit bakes dry. 2) Even rise: cream butter and sugar until pale and fold flour gently; overmixing sinks the loaf. 3) Banana flavour: mash bananas well, rest batter 10 minutes so flavour spreads through."""
+Whisk 1 lb (454 g) flour with 1 tsp baking soda and 1/2 tsp salt. Fold in, just until no dry flour shows. Scrape into the pan and bake 55-65 minutes, until a skewer in the centre comes out clean.
+
+Cool 15 minutes in the pan, then lift out onto a rack. Slice thick and serve warm.
+
+Variations: 1) Chocolate swirl: fold chocolate chips into half the batter and marble both halves in the pan. 2) Spiced crumble: scatter brown sugar, flour, butter and cinnamon crumbs on top.
+
+Tips: 1) Use black-spotted bananas: ripe starch turned to sugar keeps the crumb moist. 2) Stop folding once the flour disappears, for an even rise and tender crumb. 3) Mash the bananas smooth and rest the batter 5 minutes, so flavour reaches every bite."""
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / "entry.txt"
-    path.write_text(RECIPE, encoding="utf-8")
-    print(f"wrote {path} ({len(RECIPE)} characters)")
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(RECIPE)
+    print(f"Wrote {path} ({len(RECIPE)} characters)")
 
 
 if __name__ == "__main__":
