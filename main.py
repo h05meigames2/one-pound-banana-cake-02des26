@@ -16,7 +16,7 @@ Whisk 1 lb (454 g) flour with 1 tsp baking soda and 1/2 tsp salt. Fold in, just 
 
 Cool 15 minutes in the pan, then lift out onto a rack. Slice thick and serve warm.
 
-Variations: 1) Chocolate swirl: fold chocolate chips into half the batter and marble both halves in the pan. 2) Spiced crumble: scatter brown sugar, flour, butter and cinnamon crumbs on top.
+Variations: 1) Chocolate swirl: fold chocolate chips into half the batter and marble both halves. 2) Spiced crumble: scatter brown sugar, flour, butter and cinnamon crumbs on top.
 
 Tips: 1) Use black-spotted bananas: ripe starch turned to sugar keeps the crumb moist. 2) Stop folding once the flour disappears, for an even rise and tender crumb. 3) Mash the bananas smooth and rest the batter 5 minutes, so flavour reaches every bite."""
 
